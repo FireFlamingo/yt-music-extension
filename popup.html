@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrueRecap for YouTube Music</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>TrueRecap</h1>
+        <span id="status-badge" class="status-badge idle">
+          <span class="dot"></span>
+          <span id="status-text">Ready</span>
+        </span>
+      </div>
+      <div class="actions">
+        <button id="btn-full" class="icon-btn" title="Open in full tab">↗</button>
+        <button id="btn-export" class="icon-btn" title="Export JSON">⬇</button>
+        <button id="btn-clear" class="icon-btn" title="Clear history">🗑</button>
+      </div>
+    </header>
+
+    <div class="chips" id="period-chips">
+      <button class="chip active" data-period="TODAY">Today</button>
+      <button class="chip" data-period="WEEK">7 Days</button>
+      <button class="chip" data-period="MONTH">This Month</button>
+      <button class="chip" data-period="YEAR">This Year</button>
+      <button class="chip" data-period="ALL_TIME">All Time</button>
+    </div>
+
+    <section class="hero-card">
+      <div class="hero-top">
+        <span id="period-label" class="muted">Today Listening</span>
+        <span id="live-hint" class="live-hint hidden">Updates on minute &amp; song end</span>
+      </div>
+      <div class="hero-minutes">
+        <span id="total-minutes" class="big-num">0</span>
+        <span class="unit">min</span>
+        <span id="hours-subtitle" class="hours-sub hidden"></span>
+      </div>
+      <div class="split-bar">
+        <div id="bar-song" class="bar-song" style="width: 0%"></div>
+        <div id="bar-video" class="bar-video" style="width: 0%"></div>
+        <div id="bar-unknown" class="bar-unknown" style="width: 0%"></div>
+      </div>
+      <div class="legend-row">
+        <div class="legend-item">
+          <div class="legend-label"><span class="dot song"></span>Song Mode</div>
+          <div id="song-mins" class="legend-val">0m</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-label"><span class="dot video"></span>Video Mode</div>
+          <div id="video-mins" class="legend-val">0m</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-label"><span class="dot plain"></span>Plays</div>
+          <div id="total-plays" class="legend-val">0</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-label"><span class="dot plain"></span>Tracks</div>
+          <div id="unique-tracks" class="legend-val">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="now-playing-card" class="now-playing hidden">
+      <div class="np-icon" id="np-icon">▶</div>
+      <div class="np-info">
+        <div id="np-title" class="np-title"></div>
+        <div id="np-artist" class="np-artist"></div>
+      </div>
+      <div class="np-right">
+        <span id="np-mode" class="mode-pill">Song</span>
+        <span id="np-elapsed" class="np-elapsed">0m playing</span>
+      </div>
+    </section>
+
+    <div class="chips mode-chips" id="mode-chips">
+      <button class="chip subtle active" data-mode="">All Modes</button>
+      <button class="chip subtle" data-mode="SONG">Song Mode</button>
+      <button class="chip subtle" data-mode="VIDEO">Video Mode</button>
+    </div>
+
+    <div class="tabs" id="recap-tabs">
+      <button class="tab active" data-tab="TRACKS">Top Tracks</button>
+      <button class="tab" data-tab="ARTISTS">Top Artists</button>
+      <button class="tab" data-tab="RECENT">Recent</button>
+    </div>
+
+    <main id="list-container" class="list-container"></main>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
